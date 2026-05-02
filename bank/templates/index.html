@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SRM BANK — Online Banking System</title>
+    <meta name="description" content="SRM BANK is a secure, modern online banking system for managing accounts, deposits, withdrawals, and transfers." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-icon">S</div>
+        <span class="logo-text">SRM BANK</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="dashboard" id="nav-dashboard">
+            <span class="nav-icon">⬛</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-tab="create" id="nav-create">
+            <span class="nav-icon">➕</span> Open Account
+        </a>
+        <a href="#" class="nav-item" data-tab="deposit" id="nav-deposit">
+            <span class="nav-icon">💰</span> Deposit
+        </a>
+        <a href="#" class="nav-item" data-tab="withdraw" id="nav-withdraw">
+            <span class="nav-icon">💸</span> Withdraw
+        </a>
+        <a href="#" class="nav-item" data-tab="transfer" id="nav-transfer">
+            <span class="nav-icon">🔄</span> Transfer
+        </a>
+        <a href="#" class="nav-item" data-tab="balance" id="nav-balance">
+            <span class="nav-icon">📊</span> Account Details
+        </a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="bank-badge">🏦 Insured by DICGC</div>
+    </div>
+</aside>
+
+<!-- ── MAIN CONTENT ── -->
+<main class="main-content">
+    <!-- Header -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <div>
+                <h1 class="topbar-title" id="page-title">Dashboard</h1>
+                <p class="topbar-sub">Welcome back to SRM BANK</p>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <div class="status-badge">
+                <span class="pulse"></span> Live
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ── TAB: DASHBOARD ── -->
+    <section class="tab-pane active" id="tab-dashboard">
+        <!-- Stats Row -->
+        <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon purple">👥</div>
+                <div>
+                    <div class="stat-value" id="stat-accounts">0</div>
+                    <div class="stat-label">Total Accounts</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">💎</div>
+                <div>
+                    <div class="stat-value" id="stat-balance">₹0</div>
+                    <div class="stat-label">Total Deposits</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">🏦</div>
+                <div>
+                    <div class="stat-value" id="stat-savings">0</div>
+                    <div class="stat-label">Savings Accounts</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">📋</div>
+                <div>
+                    <div class="stat-value" id="stat-current">0</div>
+                    <div class="stat-label">Current Accounts</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accounts Table -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">All Accounts</h2>
+                <button class="btn btn-primary btn-sm" onclick="refreshDashboard()">↺ Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table" id="accounts-table">
+                    <thead>
+                        <tr>
+                            <th>Acc No</th>
+                            <th>Account Holder</th>
+                            <th>Type</th>
+                            <th>Balance</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accounts-tbody">
+                        <tr><td colspan="5" class="empty-row">No accounts yet. <a href="#" onclick="switchTab('create')">Create one →</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── TAB: CREATE ACCOUNT ── -->
+    <section class="tab-pane" id="tab-create">
+        <div class="form-card">
+            <div class="form-header">
+                <div class="form-icon green">➕</div>
+                <div>
+                    <h2>Open New Account</h2>
+                    <p>Fill in the details to create a new bank account</p>
+                </div>
+            </div>
+            <form id="form-create" onsubmit="handleCreate(event)">
+                <div class="form-group">
+                    <label for="create-name">Full Name</label>
+                    <input type="text" id="create-name" placeholder="e.g. Somesh Barik" required autocomplete="off"/>
+                </div>
+                <div class="form-group">
+                    <label for="create-balance">Initial Deposit (₹)</label>
+                    <input type="number" id="create-balance" placeholder="e.g. 5000" min="0" step="0.01" required/>
+                </div>
+                <div class="form-group">
+                    <label for="create-type">Account Type</label>
+                    <select id="create-type">
+                        <option value="savings">💎 Savings Account</option>
+                        <option value="current">📋 Current Account</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <span class="btn-text">Open Account</span>
+                </button>
+            </form>
+            <div class="result-box hidden" id="create-result"></div>
+        </div>
+    </section>
+
+    <!-- ── TAB: DEPOSIT ── -->
+    <section class="tab-pane" id="tab-deposit">
+        <div class="form-card">
+            <div class="form-header">
+                <div class="form-icon green">💰</div>
+                <div>
+                    <h2>Deposit Money</h2>
+                    <p>Add funds to any account instantly</p>
+                </div>
+            </div>
+            <form id="form-deposit" onsubmit="handleDeposit(event)">
+                <div class="form-group">
+                    <label for="dep-accno">Account Number</label>
+                    <input type="number" id="dep-accno" placeholder="e.g. 1001" required/>
+                </div>
+                <div class="form-group">
+                    <label for="dep-amount">Amount to Deposit (₹)</label>
+                    <input type="number" id="dep-amount" placeholder="e.g. 1000" min="1" step="0.01" required/>
+                </div>
+                <button type="submit" class="btn btn-success btn-full">
+                    <span class="btn-text">💰 Deposit</span>
+                </button>
+            </form>
+            <div class="result-box hidden" id="deposit-result"></div>
+        </div>
+    </section>
+
+    <!-- ── TAB: WITHDRAW ── -->
+    <section class="tab-pane" id="tab-withdraw">
+        <div class="form-card">
+            <div class="form-header">
+                <div class="form-icon red">💸</div>
+                <div>
+                    <h2>Withdraw Money</h2>
+                    <p>Withdraw funds from your account</p>
+                </div>
+            </div>
+            <form id="form-withdraw" onsubmit="handleWithdraw(event)">
+                <div class="form-group">
+                    <label for="wd-accno">Account Number</label>
+                    <input type="number" id="wd-accno" placeholder="e.g. 1001" required/>
+                </div>
+                <div class="form-group">
+                    <label for="wd-amount">Amount to Withdraw (₹)</label>
+                    <input type="number" id="wd-amount" placeholder="e.g. 500" min="1" step="0.01" required/>
+                </div>
+                <button type="submit" class="btn btn-danger btn-full">
+                    <span class="btn-text">💸 Withdraw</span>
+                </button>
+            </form>
+            <div class="result-box hidden" id="withdraw-result"></div>
+        </div>
+    </section>
+
+    <!-- ── TAB: TRANSFER ── -->
+    <section class="tab-pane" id="tab-transfer">
+        <div class="form-card">
+            <div class="form-header">
+                <div class="form-icon blue">🔄</div>
+                <div>
+                    <h2>Fund Transfer</h2>
+                    <p>Transfer money between accounts instantly</p>
+                </div>
+            </div>
+            <form id="form-transfer" onsubmit="handleTransfer(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tr-from">From Account No</label>
+                        <input type="number" id="tr-from" placeholder="e.g. 1001" required/>
+                    </div>
+                    <div class="transfer-arrow">→</div>
+                    <div class="form-group">
+                        <label for="tr-to">To Account No</label>
+                        <input type="number" id="tr-to" placeholder="e.g. 1002" required/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="tr-amount">Amount to Transfer (₹)</label>
+                    <input type="number" id="tr-amount" placeholder="e.g. 2000" min="1" step="0.01" required/>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <span class="btn-text">🔄 Transfer Now</span>
+                </button>
+            </form>
+            <div class="result-box hidden" id="transfer-result"></div>
+        </div>
+    </section>
+
+    <!-- ── TAB: BALANCE / ACCOUNT DETAILS ── -->
+    <section class="tab-pane" id="tab-balance">
+        <div class="form-card">
+            <div class="form-header">
+                <div class="form-icon purple">📊</div>
+                <div>
+                    <h2>Account Details</h2>
+                    <p>View your account info and transaction history</p>
+                </div>
+            </div>
+            <form onsubmit="handleBalance(event)" style="display:flex;gap:1rem;align-items:flex-end;">
+                <div class="form-group" style="flex:1;margin:0">
+                    <label for="bal-accno">Account Number</label>
+                    <input type="number" id="bal-accno" placeholder="e.g. 1001" required/>
+                </div>
+                <button type="submit" class="btn btn-primary" style="height:3rem;padding:0 1.5rem;">Search</button>
+            </form>
+
+            <!-- Account Detail Card -->
+            <div class="account-detail hidden" id="account-detail">
+                <div class="detail-hero">
+                    <div class="detail-avatar" id="detail-avatar">S</div>
+                    <div class="detail-info">
+                        <div class="detail-name" id="detail-name">-</div>
+                        <div class="detail-accno" id="detail-accno">Acc #-</div>
+                        <div class="detail-type-badge" id="detail-type">Savings</div>
+                    </div>
+                    <div class="detail-balance-wrap">
+                        <div class="detail-balance-label">Available Balance</div>
+                        <div class="detail-balance" id="detail-balance">₹0.00</div>
+                    </div>
+                </div>
+                <div class="txn-section">
+                    <h3>Transaction History</h3>
+                    <ul class="txn-list" id="txn-list"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ── MODAL: Account View ── -->
+<div class="modal-overlay hidden" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-body" id="modal-body"></div>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
